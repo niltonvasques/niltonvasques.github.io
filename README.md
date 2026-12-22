@@ -6,5 +6,5 @@ Plain HTML, CSS and JavaScript, with no build step. The page is written in Portu
 
 - `index.html`: all the content
 - `style.css`: the walk from morning to night, one colour per section
-- `main.js`: language switch, the trail that follows the scroll, and the gameplay clips
+- `main.js`: language switch, the trail that follows the scroll, and the video clips
 - `assets/`: pictures, clips and the National Park font (SIL Open Font License)
