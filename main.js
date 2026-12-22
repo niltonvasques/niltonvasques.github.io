@@ -22,7 +22,7 @@ function drawTrail() {
   const pts = [at($('#foot'))], L = small ? 11 : Math.max(18, (W - 1180) / 4), R = W - L, stops = []; pts[0][1] += 6;
   // It keeps to the margins beside the text and crosses over only on the ridges between sections.
   all('main > section:not(.hero)').forEach((s, i) => {
-    const b = s.getBoundingClientRect(), top = b.top - box.top, side = i % 2 ? R : L, gap = small ? 34 : 70, tint = ['#ff8a3d', '#c4480c', '#ffd36b', '#fff0d0', '#ffc468', '#ffc468'][i];
+    const b = s.getBoundingClientRect(), top = b.top - box.top, side = i % 2 ? R : L, gap = small ? 34 : 70, tint = ['#ff8a3d', '#c4480c', '#ffd36b', '#fff0d0', '#ffc468', '#ffc468', '#ffc468'][i];
     stops.push([top - (small ? 10 : 24), tint], [top + b.height - (small ? 10 : 24), tint]); pts.push([side, top + gap]); if (!s.classList.contains('night')) pts.push([side, top + b.height - gap - (small ? 0 : 30)]);
   });
   const t = $('#tent').getBoundingClientRect(), foot = [t.left - box.left - 8, t.bottom - box.top - 4], last = pts[pts.length - 1]; pts.push([last[0], $('.camp').getBoundingClientRect().top - box.top], foot); const way = $('#way'); way.setAttribute('y2', box.height); way.innerHTML = stops.map(([y, c]) => `<stop offset="${y / box.height}" stop-color="${c}"/>`).join(''); let d = `M${pts[0]}`;
@@ -38,4 +38,5 @@ addEventListener('scroll', () => requestAnimationFrame(walk), { passive: true })
 if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .35 }); all('video').forEach(v => io.observe(v)); }
 // The Digitalize screens come from its own site. If one stops loading, its frame goes away instead of showing a broken picture.
 for (const i of all('.fade img')) i.addEventListener('error', () => { const f = i.parentElement; i.remove(); if (!f.querySelector('img')) f.hidden = true; });
+for (const i of all('.shots img')) i.addEventListener('error', () => { i.closest('li').hidden = true; });
 speak(lang); document.fonts?.ready.then(drawTrail);
