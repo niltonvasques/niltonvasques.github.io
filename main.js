@@ -36,4 +36,6 @@ addEventListener('scroll', () => requestAnimationFrame(walk), { passive: true })
 
 // Gameplay clips play only while they are on screen.
 if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .35 }); all('video').forEach(v => io.observe(v)); }
+// The Digitalize screens come from its own site. If one stops loading, its frame goes away instead of showing a broken picture.
+for (const i of all('.fade img')) i.addEventListener('error', () => { const f = i.parentElement; i.remove(); if (!f.querySelector('img')) f.hidden = true; });
 speak(lang); document.fonts?.ready.then(drawTrail);
