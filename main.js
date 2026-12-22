@@ -30,7 +30,7 @@ function drawTrail() {
   path.setAttribute('d', d); walked.setAttribute('d', d); const len = path.getTotalLength(), n = 260; table = Array.from({ length: n + 1 }, (_, i) => [path.getPointAtLength(len * i / n).y, len * i / n]); walk();
 }
 function walk() {                    // dashes are listed out so that only the walked part shows
-  if (!table.length) return; const y = calm ? -1 : scrollY + innerHeight * .62; let l = 0; for (const [py, pl] of table) if (py <= y) l = pl; const n = Math.floor(l / 18); walked.style.strokeDasharray = n ? '2 16 '.repeat(n) + '0 99999' : '0 99999';
+  if (!table.length) return; const y = calm ? -1 : scrollY + innerHeight * (.62 + .38 * (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) ** 6); let l = 0; for (const [py, pl] of table) if (py <= y) l = pl; const n = Math.floor(l / 18); walked.style.strokeDasharray = n ? '2 16 '.repeat(n) + '0 99999' : '0 99999';
 }
 addEventListener('scroll', () => requestAnimationFrame(walk), { passive: true }); new ResizeObserver(drawTrail).observe($('main'));
 
