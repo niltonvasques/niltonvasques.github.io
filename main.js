@@ -22,7 +22,7 @@ function drawTrail() {
   const pts = [at($('#foot'))], L = small ? 11 : Math.max(18, (W - 1180) / 4), R = W - L, stops = []; pts[0][1] += 6;
   // It keeps to the margins beside the text and crosses over only on the ridges between sections.
   all('main > section:not(.hero)').forEach((s, i) => {
-    const b = s.getBoundingClientRect(), top = b.top - box.top, side = i % 2 ? R : L, gap = small ? 34 : 70, tint = ['#ff8a3d', '#c4480c', '#fff0d0', '#ffc468', '#ffc468'][i];
+    const b = s.getBoundingClientRect(), top = b.top - box.top, side = i % 2 ? R : L, gap = small ? 34 : 70, tint = ['#ff8a3d', '#c4480c', '#ffd36b', '#fff0d0', '#ffc468', '#ffc468'][i];
     stops.push([top - (small ? 10 : 24), tint], [top + b.height - (small ? 10 : 24), tint]); pts.push([side, top + gap]); if (!s.classList.contains('night')) pts.push([side, top + b.height - gap - (small ? 0 : 30)]);
   });
   const t = $('#tent').getBoundingClientRect(), foot = [t.left - box.left - 8, t.bottom - box.top - 4], last = pts[pts.length - 1]; pts.push([last[0], $('.camp').getBoundingClientRect().top - box.top], foot); const way = $('#way'); way.setAttribute('y2', box.height); way.innerHTML = stops.map(([y, c]) => `<stop offset="${y / box.height}" stop-color="${c}"/>`).join(''); let d = `M${pts[0]}`;
